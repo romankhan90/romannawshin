@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nawshin | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #060b0f;
+      --surface-color: #0e161d;
+      --surface-hover: #16222c;
+      --border-color: #1c2a35;
+      --accent-cyan: #2be4dc;
+      --accent-cyan-hover: #22c7c0;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    header {
+      padding: 1.25rem 1.5rem;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .logo span:first-child {
+      color: var(--accent-cyan);
+    }
+
+    .logo span:last-child {
+      color: var(--text-primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-color);
+    }
+
+    nav a.active {
+      background-color: var(--surface-color);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    /* Main Hero Content */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 850px) {
+      main {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 3rem;
+      }
+      .hero-text {
+        max-width: 60%;
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 .highlight {
+      color: var(--accent-cyan);
+    }
+
+    .subtitle {
+      color: var(--accent-cyan);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      opacity: 0.9;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      font-size: 0.975rem;
+      margin-bottom: 1.75rem;
+      max-width: 540px;
+    }
+
+    /* Info Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .pill span {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* CTA Buttons */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cyan);
+      color: #041014;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-cyan-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-color);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .helper-text {
+      color: var(--text-muted);
+      font-size: 0.825rem;
+    }
+
+    /* Profile Avatar Section */
+    .profile-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .avatar-outer-ring {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(43, 228, 220, 0.12) 0%, rgba(14, 22, 29, 0.6) 70%);
+      border: 1px solid rgba(43, 228, 220, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 40px rgba(43, 228, 220, 0.06);
+    }
+
+    .avatar-inner-ring {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent-cyan), #0f766e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-inner-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+    }
+
+    .rating-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 12px;
+      background-color: #0b1319;
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 0.9rem;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .rating-badge .score {
+      display: block;
+      color: var(--accent-cyan);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .rating-badge .platform {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #111b22;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span>NW</span> <span>/ PORTFOLIO</span>
+    </div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#bio">Bio</a>
+      <a href="#education">Education</a>
+      <a href="#activities">Activities</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero-text">
+      <h1>Hi, I'm <span class="highlight">Nawshin.</span></h1>
+      <p class="subtitle">Student · Competitive Programmer · Technology Enthusiast</p>
+      
+      <p class="bio">
+        I enjoy solving challenging problems, exploring computing fundamentals, and building ideas at the intersection of software and emerging hardware. I'm currently learning, experimenting, and working toward bigger technical goals.
+      </p>
+
+      <div class="pills">
+        <div class="pill">RAJCPSC · Palash</div>
+        <div class="pill">Student Roll <span>180</span></div>
+      </div>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore projects ↗</a>
+        <a href="#bio" class="btn btn-secondary">About me</a>
+      </div>
+
+      <p class="helper-text">Scroll less. Explore more — use the navigation above.</p>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="avatar-outer-ring">
+        <div class="avatar-inner-ring">
+          
+          <img src="https://via.placeholder.com/250x250.png?text=Nawshin" alt="Nawshin Profile Photo">
+        </div>
+        <div class="rating-badge">
+          <span class="score">1547</span>
+          <span class="platform">Codeforces</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Designed as a lightweight interactive portfolio · Nawshin · Rajshahi, Bangladesh
+  </footer>
+
+</body>
+</html>
